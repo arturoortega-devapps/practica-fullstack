@@ -22,11 +22,11 @@ public class Producto {
     @Column(name = "nombre", nullable = false, length = 255, unique = true)
     private String nombre;
 
-    @ManyToOne
+    @ManyToOne(optional = true)
     @JoinColumn(name = "marca_id")
     private Marca marca;
 
-    @ManyToOne
+    @ManyToOne(optional = true)
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 

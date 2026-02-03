@@ -44,9 +44,15 @@ public class ProductoImp implements ProductoService{
             throw new RecursoDuplicadoException("El Producto ya existe: " + dto.getNombre());
         });
 
-        Marca marca  = marcaRepository.findByNombre(dto.getMarca().getNombre()).orElse(null);
+        Marca marca = null;
+        if (dto.getMarca() != null && dto.getMarca().getNombre() != null) {
+            marca = marcaRepository.findByNombre(dto.getMarca().getNombre()).orElse(null);
+        }
 
-        Categoria categoria = categoriaRepository.findByNombre(dto.getCategoria().getNombre()).orElse(null);
+        Categoria categoria = null;
+        if (dto.getCategoria() != null && dto.getCategoria().getNombre() != null) {
+            categoria = categoriaRepository.findByNombre(dto.getCategoria().getNombre()).orElse(null);
+        }
 
         Producto producto = new Producto();
         producto.setNombre(dto.getNombre());

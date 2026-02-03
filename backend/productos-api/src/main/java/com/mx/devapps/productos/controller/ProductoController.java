@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/v0/producto")
 public class ProductoController {
@@ -37,20 +38,35 @@ public class ProductoController {
 
     //crear
     @PostMapping
-    public  ResponseEntity<ProductoResponseDto> save(@Valid @RequestBody ProductoDto dto){
+    public ResponseEntity<ProductoResponseDto> save(@Valid @RequestBody ProductoDto dto){
         System.out.println("guardar... " + dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(productoImp.crearProducto(dto));
+
+        ResponseEntity<ProductoResponseDto> response = ResponseEntity.status(HttpStatus.CREATED).body(productoImp.crearProducto(dto));
+        System.out.println("Respuesta: " + response);
+        return response;
     }
+
     //buscar producto
     @GetMapping("/{id}")
     public ResponseEntity<ProductoResponseDto> getId(@PathVariable Long id){
-        return ResponseEntity.status(HttpStatus.OK).body(productoImp.buscarProducto(id));
+        System.out.println("ID: " + id);
+
+        ResponseEntity<ProductoResponseDto> response = ResponseEntity.status(HttpStatus.OK).body(productoImp.buscarProducto(id));
+        System.out.println("Respuesta buscar producto: " + response);
+
+        return response;
     }
 
     //Actualizar producto
     @PutMapping("/{id}")
-    public  ResponseEntity<ProductoResponseDto> update (@PathVariable Long id, @RequestBody ProductoRequestDto dto){
-        return ResponseEntity.ok(productoImp.editarProducto(id, dto));
+    public ResponseEntity<ProductoResponseDto> update(@PathVariable Long id, @RequestBody ProductoRequestDto dto){
+        System.out.println("data: " + dto);
+
+        ResponseEntity<ProductoResponseDto> response = ResponseEntity.ok(productoImp.editarProducto(id, dto));
+
+        System.out.println("Respuesta actualizar producto: " + response);
+
+        return response;
     }
 
     // cambiar estado
@@ -58,8 +74,15 @@ public class ProductoController {
     public ResponseEntity<String> activarDesactivar(
             @PathVariable Long id,
             @RequestParam boolean activo) {
+
         productoImp.cambiarEstado(id, activo);
-        return ResponseEntity.status(HttpStatus.OK).body("mensaje: Producto activado/desactivado exitosamente");
+
+        String mensaje = "Producto " + (activo ? "activado" : "desactivado") + " exitosamente";
+
+
+        ResponseEntity<String> response = ResponseEntity.status(HttpStatus.OK).body("mensaje: " + mensaje);
+        System.out.println("Respuesta cambio de estado: " + response);
+        return response;
     }
 
     //ajustar inventario
@@ -67,6 +90,11 @@ public class ProductoController {
     public ResponseEntity<ProductoResponseDto> ajustarInventario(
             @PathVariable Long id,
             @RequestParam int cantidad) {
-        return ResponseEntity.ok(productoImp.ajustarInventario(id, cantidad));
+
+        ResponseEntity<ProductoResponseDto> response = ResponseEntity.ok(productoImp.ajustarInventario(id, cantidad));
+
+        System.out.println("Respuesta ajustar inventario: " + response);
+
+        return response;
     }
 }
