@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/productos_db?serverTimezone=America/Mexico_City
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+# JWT Configuration
+jwt:
+  secret: TuSecretKeySuperSeguraParaDesarrolloQueDebeTenerAlMenos32CaracteresMinimo
+  expiration: 86400000
+
+# Swagger
+springdoc:
+  swagger-ui:
+    enabled: true

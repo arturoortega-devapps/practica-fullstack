@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: productos-api
+    profiles:
+      active: dev
+
+server:
+  port: ${PORT:9003}  # Puerto configurable por variable de entorno
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+    try-it-out-enabled: true
