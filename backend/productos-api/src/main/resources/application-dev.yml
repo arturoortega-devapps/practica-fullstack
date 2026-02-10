@@ -16,7 +16,7 @@ spring:
 
 # JWT Configuration
 jwt:
-  secret: TuSecretKeySuperSeguraParaDesarrolloQueDebeTenerAlMenos32CaracteresMinimo
+  secret: SuperSecretKeyParaJWTConSpringBoot1234567890
   expiration: 86400000
 
 # Swagger

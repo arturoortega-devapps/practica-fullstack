@@ -4,11 +4,13 @@ import com.mx.devapps.productos.model.Categoria;
 import com.mx.devapps.productos.model.Marca;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
 @Data
 @AllArgsConstructor
+@NoArgsConstructor
 public class ProductoRequestDto {
     private String nombre;
 
