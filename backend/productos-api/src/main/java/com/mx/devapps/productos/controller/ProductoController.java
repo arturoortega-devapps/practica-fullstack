@@ -6,6 +6,7 @@ import com.mx.devapps.productos.dto.ProductoResponseDto;
 import com.mx.devapps.productos.model.Producto;
 import com.mx.devapps.productos.service.ProductoImp;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,10 +19,11 @@ import org.springframework.web.bind.annotation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-@CrossOrigin(origins = "http://localhost:4200")
+@Tag(name = "Productos", description = "API de Productos")
 @RestController
 @RequestMapping("/api/v0/producto")
-@Tag(name = "Productos", description = "API de Productos")
+@CrossOrigin(origins = "http://localhost:4200")
+@SecurityRequirement(name = "bearerAuth")  // para autenticacion en swagger
 public class ProductoController {
 
     @Autowired

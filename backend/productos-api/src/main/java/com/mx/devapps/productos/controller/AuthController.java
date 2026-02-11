@@ -5,6 +5,7 @@ import com.mx.devapps.productos.dto.LoginResponseDto;
 import com.mx.devapps.productos.dto.UserRequestDto;
 import com.mx.devapps.productos.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
+
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -28,7 +29,7 @@ public class AuthController {
     private static final Logger LOG = LoggerFactory.getLogger(AuthController.class);
 
     //http://localhost:9003/api/v0/auth
-    @Operation(summary = "Hacer login", description = "Se hace login y se genera un token")
+    @Operation(summary = "Login de usuario", description = "Autentica un usuario y retorna un token JWT")
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDto> login (@Valid @RequestBody LoginRequestDto request){
         String token = authService.login(request);
@@ -38,7 +39,7 @@ public class AuthController {
         return response;
     }
 
-    @Operation(summary = "Registrar user", description = "Registra un nuevo usuario")
+    @Operation(summary = "Registrar usuario", description = "Registra un nuevo usuario al sistema")
     @PostMapping("/register")
     public ResponseEntity<String> register(@Valid @RequestBody UserRequestDto request){
         authService.register(request);

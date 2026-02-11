@@ -3,6 +3,7 @@ package com.mx.devapps.productos.controller;
 import com.mx.devapps.productos.model.Marca;
 import com.mx.devapps.productos.repository.MarcaRepository;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,7 @@ import java.util.List;
 @Tag(name = "Marcas", description = "API de Marcas")
 @RequestMapping("/api/v0/marcas")
 @CrossOrigin(origins = "http://localhost:4200")
+@SecurityRequirement(name = "bearerAuth")  // para autenticacion en swagger
 public class MarcaController {
 
     private final MarcaRepository marcaRepository;

@@ -3,6 +3,7 @@ package com.mx.devapps.productos.controller;
 import com.mx.devapps.productos.model.Categoria;
 import com.mx.devapps.productos.repository.CategoriaRepository;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,7 @@ import java.util.List;
 @Tag(name = "Categorias", description = "API de Categorias")
 @RequestMapping("/api/v0/categorias")
 @CrossOrigin(origins = "http://localhost:4200")
+@SecurityRequirement(name = "bearerAuth")  // para autenticacion en swagger
 public class CategoriaController {
 
     private final CategoriaRepository categoriaRepository;
